@@ -16,7 +16,7 @@ pipeline {
     stage ('Frontend Dependencies') {
       steps {
         dir('Frontend') {
-          sh 'npm install'
+          sh 'npm install --cache "$WORKSPACE/.npm"'
         }
       }
     }
