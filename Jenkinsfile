@@ -53,7 +53,7 @@ pipeline {
       }
     }
 
-    stage ("Archive Build') {
+    stage ('Archive Build') {
       steps {
         archiveArtifacts artifacts: 'Frontend/dist/**',
                        fingerprint: true
