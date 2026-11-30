@@ -27,7 +27,7 @@ export const featuredProjects = [
     id: 'brainburst',
     title: 'BrainBurst Quiz Platform',
     category: 'Full Stack',
-    url: 'https://quize-game-platform.vercel.app',
+    url: 'https://quize-game-platform-eg2y.vercel.app/',
     repoUrl: null,
     description: 'AI-assisted quiz platform with automated question generation and rate-limited APIs.',
     problem: 'Quiz platforms rely on static question banks that quickly become predictable and lack intelligent caching.',
@@ -39,7 +39,7 @@ export const featuredProjects = [
     ],
     techStack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Drizzle ORM', 'Groq API', 'Docker'],
     screenshot: null,
-    allowEmbed: false // Blocked by X-Frame-Options: DENY on live Vercel deploy
+    allowEmbed: true
   },
   {
     id: 'chatzero',
@@ -63,7 +63,7 @@ export const featuredProjects = [
     id: 'feedtoread',
     title: 'FeedToRead',
     category: 'AI/ML',
-    url: null,
+    url: 'https://ai-powered-personal-news-aggregator.vercel.app/',
     repoUrl: 'https://github.com/Shandeepsugumar/AI-Powered-Personal-News-Aggregator',
     description: 'AI-powered personal news aggregator with semantic deduplication.',
     problem: 'Following many creators and blogs takes too much time.',
@@ -75,13 +75,13 @@ export const featuredProjects = [
     ],
     techStack: ['FastAPI', 'Python', 'Groq', 'OpenRouter', 'SQLite', 'SQLAlchemy', 'Fastembed'],
     screenshot: null,
-    allowEmbed: false
+    allowEmbed: true
   },
   {
     id: 'spotifycares',
     title: 'SpotifyCares AI Support Agent',
     category: 'AI/ML',
-    url: null,
+    url: 'https://spotifycares-support-agent-jade.vercel.app/',
     repoUrl: null,
     description: 'Support automation agent using few-shot retrieval-augmented generation.',
     problem: 'Support teams must sort and answer many customer messages.',
@@ -92,7 +92,7 @@ export const featuredProjects = [
     ],
     techStack: ['FastAPI', 'Python', 'Groq API', 'RAG', 'Scikit-learn', 'Pandas'],
     screenshot: null,
-    allowEmbed: false
+    allowEmbed: true
   }
 ];
 
