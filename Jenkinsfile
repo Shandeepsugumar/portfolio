@@ -8,7 +8,6 @@ pipeline {
   stages {
     stage ('checkout') {
       steps {
-        checkout scm
         echo 'Repository Cloned Successfully'
       }
     }
@@ -40,7 +39,7 @@ pipeline {
     stage ('Backend Dependencies') {
       steps {
         dir ('Backend') {
-          sh 'npm install'
+          sh 'npm install --cache "$WORKSPACE/.npm"'
         }
       }
     }
