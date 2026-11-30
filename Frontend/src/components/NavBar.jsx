@@ -7,18 +7,60 @@ function NavBar({ theme = 'light', onToggleTheme = () => {} }) {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+
+      // Check bottom of page first
+      if (windowHeight + scrollY >= document.documentElement.scrollHeight - 60) {
+        setActiveSection('contact');
+        return;
+      }
+
+      // Check projects section specifically - highlighted for the whole pinned section
+      const projectsEl = document.getElementById('projects');
+      if (projectsEl) {
+        const pTop = projectsEl.offsetTop;
+        const pHeight = projectsEl.offsetHeight;
+        if (scrollY >= pTop - 80 && scrollY < pTop + pHeight - 100) {
+          setActiveSection('projects');
+          return;
         }
-      });
-    }, { rootMargin: '-30% 0px -70% 0px', threshold: 0 });
+      }
 
-    const sections = document.querySelectorAll('section[id]');
-    sections.forEach(sec => observer.observe(sec));
+      const sectionIds = ['home', 'about', 'skills', 'certificates', 'contact'];
+      const checkY = scrollY + windowHeight * 0.35;
 
-    return () => sections.forEach(sec => observer.unobserve(sec));
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const id = sectionIds[i];
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (checkY >= top && checkY < top + height) {
+            setActiveSection(id);
+            return;
+          }
+        }
+      }
+
+      if (scrollY < 120) {
+        setActiveSection('home');
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    if (window.lenis) {
+      window.lenis.on('scroll', handleScroll);
+    }
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (window.lenis) {
+        window.lenis.off('scroll', handleScroll);
+      }
+    };
   }, []);
 
   // Custom smooth scroll with highlight
@@ -26,7 +68,11 @@ function NavBar({ theme = 'light', onToggleTheme = () => {} }) {
     e.preventDefault();
     const section = document.getElementById(sectionId);
     if (section) {
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.lenis) {
+        window.lenis.scrollTo(section, { offset: 0, duration: 0.8 });
+      } else {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
     setMenuOpen(false); // Close menu on link click (mobile)
   };
