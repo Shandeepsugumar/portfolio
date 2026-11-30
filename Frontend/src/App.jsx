@@ -1,9 +1,10 @@
 import './App.css';
+import 'lenis/dist/lenis.css';
 import React, { useEffect, useState } from "react";
 import Home from './pages/Home.jsx';
-import {Routes, Route, useLocation} from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import NavBar from './components/NavBar.jsx';
-import Lenis from '@studio-freight/lenis';
+import Lenis from 'lenis';
 import { initScrollReveal } from './utils/scrollReveal.js';
 
 function App() {
@@ -13,21 +14,21 @@ function App() {
 
   useEffect(() => {
     initScrollReveal();
+    if (window.lenis) {
+      window.lenis.resize();
+    }
   }, [location]);
 
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
-      smooth: true,
-      smoothTouch: false,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      autoRaf: true,
+      smoothWheel: true,
+      syncTouch: false,
     });
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
+    window.lenis = lenis;
 
     const saved = localStorage.getItem('theme');
     if (saved === 'dark' || saved === 'light') {
@@ -37,7 +38,10 @@ function App() {
       localStorage.setItem('theme', 'dark');
     }
 
-    return () => lenis.destroy();
+    return () => {
+      lenis.destroy();
+      delete window.lenis;
+    };
   }, []);
 
   const toggleTheme = () => {
@@ -57,7 +61,7 @@ function App() {
         </Routes>
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
