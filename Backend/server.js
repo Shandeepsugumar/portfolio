@@ -53,7 +53,7 @@ app.post('/api/contact', async (req, res) => {
   const { from_name, from_email, subject, message } = req.body;
 
   if (!from_name || !from_email || !subject || !message) {
-    return res.status(400).json({ success: false, error: 'All fields are required.' });
+    return res.status(400).json({ success: false, error: 'All fields are required!!.' });
   }
 
   const mailSubject = `Portfolio Contact: ${subject}`;
